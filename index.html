@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e13">
+  <meta name="description" content="A focused trading journal, position size calculator, and pre-trade checklist.">
+  <title>Edgewise — Trading workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Edgewise home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>edgewise<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Workspace tabs">
+        <button class="side-link active" type="button" data-tab="calculator" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 3h2m4 0h2"></path></svg>
+          <span>Risk calculator</span>
+        </button>
+        <button class="side-link" type="button" data-tab="journal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3M8 4v3h3M8 4l8 0a2 2 0 0 1 2 2v5M7 12h5m-5 4h5"></path><path d="m14 14 5-5 3 3-5 5-4 1z"></path></svg>
+          <span>Trade journal</span>
+        </button>
+        <button class="side-link" type="button" data-tab="checklist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"></path></svg>
+          <span>Pre-trade checklist</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="market-status"><span class="status-pulse"></span><span>MARKETS OPEN</span></div>
+        <div class="sidebar-note">Trade the plan.<br><span>Protect the downside.</span></div>
+        <div class="sidebar-footer"><span class="footer-mark">E</span><span>EDGEWISE TERMINAL</span><span class="version">v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><span class="crumb-slash">/</span><strong id="topbar-section">RISK CALCULATOR</strong></div>
+        <div class="topbar-right"><span class="today-label" id="today-label"></span><span class="topbar-divider"></span><span class="profile-avatar">T</span><span class="profile-name">Trader</span></div>
+      </header>
+
+      <section class="view active" id="calculator-view" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> TRADE PREPARATION</div><h1 id="page-title">Risk <span>calculator</span></h1><p class="page-subtitle">Size every position with intention. Risk first, always.</p></div>
+          <div class="heading-badge"><span class="badge-dot"></span> POSITION SIZING</div>
+        </div>
+
+        <div class="calculator-layout">
+          <section class="panel calculator-panel" aria-labelledby="position-title">
+            <div class="panel-heading"><div class="panel-icon green-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-9M15 6h6v6"></path></svg></div><div><h2 id="position-title">Position sizing</h2><p>Set your parameters and find your size.</p></div><span class="panel-step">01</span></div>
+            <div class="field-grid">
+              <label class="field"><span class="field-label">Account balance <span class="field-unit">USD</span></span><div class="input-wrap has-prefix"><span class="input-prefix">$</span><input id="account-balance" type="number" min="0" step="any" value="10000" inputmode="decimal" aria-describedby="balance-note"></div><small id="balance-note" class="field-note">Your current trading equity</small></label>
+              <label class="field"><span class="field-label">Risk per trade <span class="field-unit">%</span></span><div class="input-wrap has-suffix"><input id="risk-percent" type="number" min="0.01" max="100" step="any" value="1" inputmode="decimal"><span class="input-suffix">%</span></div><small class="field-note">Keep it consistent</small></label>
+              <label class="field"><span class="field-label">Market</span><div class="select-wrap"><select id="market-pair"><option value="EURUSD">EUR / USD <span>· Forex</span></option><option value="XAUUSD">XAU / USD <span>· Gold</span></option><option value="BTCUSD">BTC / USD <span>· Crypto</span></option><option value="ETHUSD">ETH / USD <span>· Crypto</span></option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></div><small class="field-note" id="pair-note">Pip size: 0.0001 · 1 lot = 100,000 units</small></label>
+              <label class="field"><span class="field-label">Stop distance <span class="field-unit" id="distance-unit">PIPS</span></span><div class="input-wrap"><input id="stop-distance" type="number" min="0.000001" step="any" value="25" inputmode="decimal" placeholder="e.g. 25"></div><small class="field-note">Distance from entry to stop loss</small></label>
+            </div>
+
+            <div class="risk-result" aria-live="polite">
+              <div class="result-topline"><span class="result-title">YOUR POSITION</span><span class="result-status"><span class="result-dot"></span> CALCULATED</span></div>
+              <div class="result-main"><div><div class="result-label">Recommended lot size</div><div class="lot-value"><span id="lot-size">0.40</span><span class="lot-unit">LOTS</span></div></div><div class="result-risk"><span class="result-label">Maximum loss</span><strong id="risk-amount">$100.00</strong><span class="risk-percent-label" id="risk-percent-label">1.00% of account</span></div></div>
+              <div class="result-foot"><span>Risk per lot</span><strong id="risk-per-lot">$250.00</strong><span class="foot-divider"></span><span>Contract spec</span><strong id="contract-spec">100,000 units / lot</strong></div>
+            </div>
+            <p class="disclaimer">Sizing is an estimate based on the contract specifications shown. Verify pip value, fees, leverage, and broker lot conventions before placing a trade.</p>
+          </section>
+
+          <section class="panel rr-panel" aria-labelledby="rr-title">
+            <div class="panel-heading"><div class="panel-icon purple-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 3 6-7M16 7h4v4"></path></svg></div><div><h2 id="rr-title">Risk to reward</h2><p>Map your trade before you take it.</p></div><span class="panel-step">02</span></div>
+            <div class="direction-toggle" role="group" aria-label="Trade direction"><button type="button" class="direction-button selected" data-direction="long" aria-pressed="true">↗ &nbsp; Long</button><button type="button" class="direction-button" data-direction="short" aria-pressed="false">↘ &nbsp; Short</button></div>
+            <div class="rr-fields">
+              <label class="field"><span class="field-label">Entry price</span><div class="input-wrap"><input id="rr-entry" type="number" min="0" step="any" placeholder="e.g. 1.0850" inputmode="decimal"></div></label>
+              <label class="field"><span class="field-label">Stop loss</span><div class="input-wrap"><input id="rr-stop" type="number" min="0" step="any" placeholder="e.g. 1.0825" inputmode="decimal"></div></label>
+              <label class="field"><span class="field-label">Take profit</span><div class="input-wrap"><input id="rr-target" type="number" min="0" step="any" placeholder="e.g. 1.0925" inputmode="decimal"></div></label>
+            </div>
+            <div class="rr-result" aria-live="polite"><div><span class="result-label">Risk / reward ratio</span><div class="rr-ratio"><span id="rr-ratio">—</span><span class="rr-suffix">R:R</span></div></div><div class="rr-visual" id="rr-visual" aria-hidden="true"><span class="rr-risk-bar"></span><span class="rr-reward-bar"></span></div><div class="rr-potential"><span>Potential reward</span><strong id="rr-potential">—</strong></div></div>
+            <p class="rr-hint" id="rr-hint">Enter entry, stop, and target prices to calculate your setup.</p>
+          </section>
+        </div>
+        <div class="bottom-callout"><div class="callout-icon">✳</div><p><strong>A good trade starts with a good risk.</strong> The calculator uses a fixed fractional risk model to help keep your exposure consistent.</p><span class="callout-arrow">↗</span></div>
+      </section>
+
+      <section class="view" id="journal-view" aria-labelledby="journal-title" hidden>
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REVIEW & REFINE</div><h1 id="journal-title">Trade <span>journal</span></h1><p class="page-subtitle">Every trade is data. Capture it, learn from it.</p></div><div class="heading-badge"><span class="badge-dot"></span> YOUR TRACK RECORD</div></div>
+        <div class="stats-grid"><article class="stat-card"><span class="stat-label">TOTAL TRADES</span><div class="stat-value" id="total-trades">0</div><span class="stat-caption">Logged in your journal</span><span class="stat-decoration">▤</span></article><article class="stat-card"><span class="stat-label">WIN RATE</span><div class="stat-value"><span id="win-rate">0</span><small>%</small></div><span class="stat-caption">Winning closed trades</span><span class="stat-decoration green-decoration">↗</span></article><article class="stat-card"><span class="stat-label">NET P / L</span><div class="stat-value" id="total-pnl">$0.00</div><span class="stat-caption">Across all logged trades</span><span class="stat-decoration green-decoration">$</span></article></div>
+        <section class="panel journal-form-panel" aria-labelledby="log-trade-heading"><div class="panel-heading"><div class="panel-icon green-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"></path></svg></div><div><h2 id="log-trade-heading">Log a trade</h2><p>Add a completed or active position to your journal.</p></div></div>
+          <form id="journal-form"><div class="journal-fields"><label class="field"><span class="field-label">Pair</span><select id="journal-pair" required><option value="">Select pair</option><option>BTC / USD</option><option>XAU / USD</option><option>ETH / USD</option><option>EUR / USD</option></select></label><label class="field"><span class="field-label">Direction</span><select id="journal-type" required><option value="Buy">Buy / Long</option><option value="Sell">Sell / Short</option></select></label><label class="field"><span class="field-label">Entry price</span><input id="journal-entry" type="number" min="0" step="any" placeholder="0.00" required></label><label class="field"><span class="field-label">Stop loss</span><input id="journal-stop" type="number" min="0" step="any" placeholder="0.00"></label><label class="field"><span class="field-label">Take profit</span><input id="journal-target" type="number" min="0" step="any" placeholder="0.00"></label><label class="field"><span class="field-label">P / L <span class="field-unit">USD</span></span><input id="journal-pnl" type="number" step="any" placeholder="0.00" required></label><label class="field notes-field"><span class="field-label">Notes <span class="optional-label">OPTIONAL</span></span><input id="journal-notes" type="text" maxlength="180" placeholder="What did you learn from this trade?"></label><button class="primary-button" type="submit"><span>＋</span> Add trade</button></div></form>
+        </section>
+        <section class="panel trades-panel" aria-labelledby="trades-heading"><div class="table-heading"><div><h2 id="trades-heading">Trade history</h2><p id="trade-count-label">0 trades recorded</p></div><span class="table-live"><span class="status-pulse"></span> SAVED LOCALLY</span></div><div class="table-scroll"><table><thead><tr><th>PAIR</th><th>TYPE</th><th>ENTRY</th><th>STOP LOSS</th><th>TAKE PROFIT</th><th>NET P / L</th><th>NOTES</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="trade-rows"></tbody></table><div class="empty-state" id="empty-state"><div class="empty-icon">↗</div><strong>No trades yet</strong><span>Your logged trades will show up here.</span></div></div></section>
+      </section>
+
+      <section class="view" id="checklist-view" aria-labelledby="checklist-title" hidden>
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PROCESS OVER OUTCOME</div><h1 id="checklist-title">Pre-trade <span>checklist</span></h1><p class="page-subtitle">A clear process is your best edge. Check in before you execute.</p></div><div class="heading-badge"><span class="badge-dot"></span> STAY DISCIPLINED</div></div>
+        <div class="checklist-layout"><section class="panel checklist-panel" aria-labelledby="checklist-panel-title"><div class="table-heading checklist-heading"><div><h2 id="checklist-panel-title">Before you enter</h2><p>Take a breath. Confirm your setup.</p></div><div class="progress-ring" id="progress-ring" role="img" aria-label="0% complete"><span id="progress-percent">0%</span></div></div><div class="checklist-items" id="checklist-items">
+          <label class="check-item"><input type="checkbox" data-check="bias"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"></path></svg></span><span class="check-copy"><strong>HTF bias confirmed</strong><small>My trade aligns with the higher-timeframe direction.</small></span><span class="check-category">ANALYSIS</span></label>
+          <label class="check-item"><input type="checkbox" data-check="news"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"></path></svg></span><span class="check-copy"><strong>News & events checked</strong><small>I know what's on the economic calendar.</small></span><span class="check-category">CONTEXT</span></label>
+          <label class="check-item"><input type="checkbox" data-check="risk"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"></path></svg></span><span class="check-copy"><strong>Risk is under 1%</strong><small>My position size follows my risk rules.</small></span><span class="check-category">RISK</span></label>
+          <label class="check-item"><input type="checkbox" data-check="liquidity"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"></path></svg></span><span class="check-copy"><strong>Liquidity sweep identified</strong><small>The setup has a clear liquidity narrative.</small></span><span class="check-category">SETUP</span></label>
+          <label class="check-item"><input type="checkbox" data-check="levels"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"></path></svg></span><span class="check-copy"><strong>Entry, stop & target defined</strong><small>I know my invalidation and exit before entering.</small></span><span class="check-category">EXECUTION</span></label>
+          <label class="check-item"><input type="checkbox" data-check="mindset"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7"></path></svg></span><span class="check-copy"><strong>I'm in the right headspace</strong><small>I'm calm, focused, and not chasing a loss.</small></span><span class="check-category">MINDSET</span></label>
+        </div><div class="checklist-footer"><span class="checklist-save"><span class="status-pulse"></span> YOUR PROGRESS SAVES AUTOMATICALLY</span><button class="text-button" type="button" id="reset-checklist">Reset checklist <span>↺</span></button></div></section><aside class="panel checklist-quote"><span class="quote-mark">“</span><p>The goal is not to make money on every trade. The goal is to make good decisions, consistently.</p><span class="quote-rule"></span><span class="quote-caption">YOUR PROCESS IS YOUR EDGE</span><div class="quote-decoration" aria-hidden="true">✳</div></aside></div>
+      </section>
+      <footer class="app-footer"><span>© 2026 EDGEWISE</span><span>BUILT FOR BETTER DECISIONS <span class="footer-star">✳</span></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
